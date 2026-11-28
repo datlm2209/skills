@@ -56,6 +56,8 @@ Record only what bears on the user's questions, problems, and decisions. Leave o
 
 Keep comparison tables as tables. Edit the existing file in place; never rewrite it from memory, which loses entries.
 
+Another skill may add a section outside the template. Such a section opens with a comment saying how to keep it; follow that comment each turn.
+
 ## Handoff
 
 When you write a handoff document while logging is on, add to it the log path and an instruction for the next session to trigger the journal skill and continue that log.
