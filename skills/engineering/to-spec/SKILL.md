@@ -1,12 +1,13 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Use when the user asks for a spec from the discussion, or when the shape skill's convergence round is confirmed. Not for planning that is still open, or for breaking a spec into tickets."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill.
+
+When a journal log of this plan has a `## Decision Map`, the map is the checklist of what the spec must carry. Its comment says which spec section each node type belongs in. Done when every node appears in its section, and every `left` node in the list of decisions left to implementation.
 
 ## Process
 
@@ -17,6 +18,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+
+4. Load the "review-spec" skill to check the published spec against the plan.
 
 <spec-template>
 
