@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review Spec"
+  short_description: "Check a new spec against the plan before tickets"
