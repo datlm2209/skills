@@ -1,11 +1,11 @@
 ---
 name: design-contracts
-description: Vocabulary and rules for settling contracts while planning work - what a module guarantees and how it fails, which module owns each domain invariant, how to classify bad cases, and which decisions to settle now versus leave to implementation. Use when a plan or spec must fix the behaviour of a seam that more than one slice or module relies on. Not for changes inside one module, refactoring, or judging a module's shape.
+description: Vocabulary for settling contracts while planning work - what a module guarantees and how it fails, which module owns each domain invariant, the classes of bad case, which decisions to settle now versus leave to implementation, and when contracts count as settled. Use when a plan or spec must fix the behaviour of a seam that more than one slice or module relies on, or decide which planning questions to settle now. Not for changes inside one module, refactoring, or judging a module's shape.
 ---
 
 # Design Contracts
 
-Settle the contracts that separately built slices will rely on, and leave every other design decision to implementation. This builds on the vocabulary of the "codebase-design" skill: **module**, **interface**, **seam**, **adapter**, **depth**. A contract only makes sense once you know where its seam sits, so load the "codebase-design" skill whenever the module or seam in question is still unclear.
+A plan settles the contracts that separately built slices rely on, and leaves every other design decision to implementation. This builds on the vocabulary of the "codebase-design" skill: **module**, **interface**, **seam**, **adapter**, **depth**. A contract only makes sense once you know where its seam sits, so load the "codebase-design" skill whenever the module or seam in question is still unclear.
 
 ## Glossary
 
@@ -25,9 +25,9 @@ Use these terms exactly, alongside the codebase-design terms.
 
 **Failure semantics**: what a caller sees when a call fails, and what state is left: nothing changed, partly applied, or safe to retry.
 
-## Classify every bad case
+## Classes of bad case
 
-Place each way a call can go wrong in one class before recording it:
+Each way a call can go wrong falls in exactly one class:
 
 - **Untrusted input** (from users or external systems): the module validates it and rejects it through its failure semantics.
 - **Expected business failure** (insufficient funds): a normal result the module returns, part of its failure semantics.
@@ -37,38 +37,23 @@ Most cases land in the first two classes, which keeps preconditions few.
 
 ## Settle now or leave
 
-Settle a decision during planning when any of these holds:
+**Settle-now decision**: a decision whose wrong answer, found during implementation, would force rework outside the module being built, or change what a user or another slice was promised. Planning settles it, whether it is about business rules or technical design.
 
-- It crosses a seam that more than one slice relies on.
-- It is expensive to reverse: schema, transaction boundary, public API, event shape.
-- It affects security, consistency, or data integrity.
-- Slices built in parallel must agree on it.
+**Leavable decision**: a decision whose wrong answer the implementer can fix inside one module, without changing anything another slice or a user relies on. TDD and refactoring settle it.
 
-Leave a decision to implementation when it stays inside one module, is cheap to reverse, and changes no agreed contract. TDD and refactoring settle these. Record each left decision explicitly, so the implementer knows it is theirs to make. A question that blocks slicing the work is unresolved, not left: settle it.
+**Enforcement** of an owned invariant is a settle-now decision only when the mechanism is expensive to reverse (a database constraint, a transaction boundary). The other mechanisms (types, encapsulation, assertions, tests) are leavable.
 
-Choose the enforcement of an owned invariant during planning only when the mechanism is expensive to reverse (a database constraint, a transaction boundary). Leave the rest (types, encapsulation, assertions, tests) to implementation.
+## Settled contracts
 
-Working out a contract often exposes a requirement nobody decided, such as whether a retried call may apply twice. Put it to the user as a question with your recommended answer; never settle a requirement silently.
-
-## Done when
-
-Contracts are settled when no planned slice forces its implementer to decide a contract that another slice also relies on. Check it this way:
-
-1. List the planned slices, sketching them from the requirements if no breakdown exists yet.
-2. Find every seam that more than one slice uses.
-3. For each such seam, confirm that its failure semantics, the owner of each domain invariant it touches, and any expensive-to-reverse enforcement are settled or explicitly left to implementation.
-
-A seam that only one slice uses needs none of this.
-
-## Record a settled contract
-
-Write each settled contract in prose, without code, so a spec can carry it:
+**Settled contract**: a contract whose parts are all agreed, each either decided or explicitly left to implementation. It is written in prose, without code, so a spec can carry it. Its parts:
 
 - The seam, and the modules that rely on it.
 - Its guarantees: postconditions and observable invariants.
 - Its failure semantics.
 - The owner of each domain invariant it touches, and how the owner enforces it.
 - The decisions left to implementation.
+
+**Contracts settled**: the state of a plan in which no planned slice forces its implementer to decide a contract that another slice also relies on. Every seam that more than one slice uses has a settled contract. A seam that only one slice uses needs none, because its implementer can change it without touching another slice.
 
 ## Rejected framings
 
