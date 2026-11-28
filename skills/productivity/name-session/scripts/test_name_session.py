@@ -36,6 +36,48 @@ class NamerTests(unittest.TestCase):
         ])
         self.assertEqual(namer.digest("claude", self.path), "user: /scout Ollama context limits\nuser: /pr")
 
+    def test_drops_handoff_turn_before_naming(self):
+        self.write([
+            {"type": "user", "message": {"role": "user", "content": "Explain codebase-design and YAGNI"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Deep modules"}]}},
+            {"type": "user", "message": {"role": "user", "content": "<command-message>handoff</command-message>\n<command-name>/handoff</command-name>\n<command-args>continue the review</command-args>"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Handoff saved to /tmp/handoff.md"}]}},
+            {"type": "user", "message": {"role": "user", "content": "<command-name>/hungnguyen-skills:name-session</command-name>\n<command-args></command-args>"}},
+        ])
+        self.assertEqual(namer.digest("claude", self.path), "user: Explain codebase-design and YAGNI\nassistant: Deep modules")
+
+    def test_drops_naming_reply_and_rerun(self):
+        run = {"type": "tool_use", "name": "Bash", "input": {"command": "python3 -I /x/scripts/name_session.py --hint 'YAGNI'"}}
+        self.write([
+            {"type": "user", "message": {"role": "user", "content": "Explain YAGNI"}},
+            {"type": "user", "message": {"role": "user", "content": "<command-name>/reload-skills</command-name>"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Reloaded"}]}},
+            {"type": "user", "message": {"role": "user", "content": "<command-name>/hungnguyen-skills:name-session</command-name>"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Saved title: name-session for skills"}]}},
+            {"type": "user", "message": {"role": "user", "content": "rerun it with a hint"}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [run]}},
+            {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "Saved title: name-session for skills"}]}},
+            {"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Still the old title"}]}},
+        ])
+        self.assertEqual(namer.digest("claude", self.path), "user: Explain YAGNI")
+
+    def test_pi_skill_block(self):
+        block = '<skill name="{}" location="/x/SKILL.md">\nSkill body\n</skill>\n\n{}'
+        self.write([
+            {"type": "message", "message": {"role": "user", "content": [{"type": "text", "text": block.format("scout", "Ollama limits")}]}},
+            {"type": "message", "message": {"role": "user", "content": [{"type": "text", "text": block.format("handoff", "next: tests")}]}},
+            {"type": "message", "message": {"role": "assistant", "content": [{"type": "text", "text": "Handoff saved"}]}},
+        ])
+        self.assertEqual(namer.digest("pi", self.path), "user: /scout Ollama limits")
+
+    def test_codex_dollar_skill(self):
+        self.write([
+            {"type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Fix login"}]}},
+            {"type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "$name-session"}]}},
+            {"type": "response_item", "payload": {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "Saved title"}]}},
+        ])
+        self.assertEqual(namer.digest("codex", self.path), "user: Fix login")
+
     def test_all_agent_formats(self):
         for agent, entry in [
             ("codex", {"type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "Fix login"}]}}),
