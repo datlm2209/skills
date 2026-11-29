@@ -88,4 +88,4 @@ Planning is done when all of these hold:
 
 This replaces the grilling stop of an empty frontier: leavable questions stay unasked. Then run a convergence round in the grilling format: the goal and scope as agreed, the testing seams, and every decision you propose to leave to implementation, each of which the user may pull back into the tree. Say that confirming the round agrees the seams, which no later skill asks about again, and starts the spec. Log each confirmed seam as a `testing` node.
 
-The user's agreement to an ordinary round settles that round's questions only. When the user confirms the convergence round, load the "to-spec" skill.
+The user's agreement to an ordinary round settles that round's questions only. When the user answers the convergence round with input that reshapes the tree, as "grilling" describes, the round is not confirmed: reshape the map, keep grilling, and run a fresh convergence round once the conditions above hold again. When the user confirms the convergence round, load the "to-spec" skill.
