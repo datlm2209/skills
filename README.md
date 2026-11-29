@@ -81,6 +81,7 @@ How sessions talk, log, get named, and find your other repos.
 - [`minimap`](skills/productivity/minimap/SKILL.md): build or update a home repo, one place to start agent sessions from, that maps your other repos as `{{name}}` placeholders with local paths kept out of git, loads each repo's own rules through a script, and opens each part of the map only when a task reaches it. Inspired by Matt Pocock's [The Home Repo Pattern](https://www.aihero.dev/the-home-repo-pattern). User-invoked; needs `python3`.
 - [`name-session`](skills/productivity/name-session/SKILL.md): name the current Claude Code, Codex, or Pi session with local Ollama and an optional hint. User-invoked.
 - [`namer-service`](skills/productivity/namer-service/SKILL.md): check and start the shared Ollama service, and download `qwen2.5:3b` when missing. User-invoked.
+- [`tldr`](skills/productivity/tldr/SKILL.md): summarize an article (URL, pasted text, or local file) in its own structure, keeping the argument chain, the why behind each claim, and one concrete anchor per claim, so you hold the whole idea without reading it again. Free-form instructions after the source steer the output. User-invoked.
 
 ### Tooling
 

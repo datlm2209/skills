@@ -1,0 +1,5 @@
+interface:
+  display_name: "TLDR"
+  short_description: "Summarize an article so you never need to re-read it"
+policy:
+  allow_implicit_invocation: false
