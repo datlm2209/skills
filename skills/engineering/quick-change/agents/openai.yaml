@@ -1,0 +1,5 @@
+interface:
+  display_name: "Quick Change"
+  short_description: "Build a small change from chat, review it in a loop, open a PR"
+policy:
+  allow_implicit_invocation: false
