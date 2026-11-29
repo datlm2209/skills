@@ -21,33 +21,25 @@ Done when you are on the head branch and can state in one or two sentences what 
 
 Fetch all of them with `gh`: inline review threads (GraphQL `reviewThreads`, which give `isResolved`, `isOutdated`, and the thread ID needed for reply and resolve), comments in the Conversation tab, and comments from bots. Skip resolved threads. Keep outdated threads that are still open, and check in the current code whether the problem still exists.
 
-Judge each comment on its merits; these guidelines inform the call, they do not replace it:
-
-- **Fix** when the problem is real, likely to happen in practice, worth the change, and the fix keeps the PR on its spec.
-- **Reject** when the fix would make the PR drift from the outcome its spec expects, or when the problem is too small to gain anything.
-- **Ask the user** when the problem is outside this PR's scope (defer it?), when it rarely happens and the fix adds complexity (worth it?), or when it is too big for this PR (follow-up issue?).
-- **Already handled** when the current code no longer has the problem, such as an outdated thread.
+Judge each comment with the verdicts in [JUDGE-FINDINGS.md](../handle-code-review-findings/JUDGE-FINDINGS.md). The user approves every verdict in step 3, so also mark as a question for the user a comment whose problem rarely happens while its fix adds complexity.
 
 Done when every fetched comment has exactly one verdict and a one-line reason.
 
 ## 3. Agree the plan
 
-Show the user one table, one row per comment: a number, the location (`file:L<n>` or "Conversation"), the author, a short summary of the comment, the proposed action (fix, reject, defer with a follow-up issue, already handled), and the reason. For the rows where you need a decision, state the question and what each answer leads to. Mention the spec source you used, or that you found none.
+Show the user one table, one row per comment: a number, the location (`file:L<n>` or "Conversation"), the author, a short summary of the comment, the proposed verdict, and the reason. For escalated rows and the rows marked as questions, state the question and what each answer leads to. Mention the spec source you used, or that you found none.
 
 Let the user change any row. Done when every row has a final action and the user approves the plan.
 
 ## 4. Fix
 
-Load the "lean-change" skill before you change any code. Make the fixes, run the repo's checks that cover the changed code, then load the "commit-changes" skill and commit. Push to the PR branch; the approved plan already covers the push.
+Fix the fix rows as JUDGE-FINDINGS.md describes, then push to the PR branch; the approved plan already covers the push.
 
 Done when every fix row is in a pushed commit and you know which commit SHA fixed each row.
 
 ## 5. Create follow-up issues
 
-For each row the user chose to defer or split off, create a GitHub issue with the label `follow-up`. Create the label first when the repo does not have it.
-
-- Title: one short sentence that names the problem.
-- Body: links to the review comment and the PR, the comment quoted, why it was deferred, and the proposed scope.
+For each row the user chose to defer or split off, create a GitHub issue as JUDGE-FINDINGS.md describes.
 
 Done when every defer row has an issue URL.
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Handle Code Review Findings"
+  short_description: "Judge and fix code-review findings, defer out-of-scope ones"
