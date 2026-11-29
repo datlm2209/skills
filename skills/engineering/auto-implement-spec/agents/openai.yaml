@@ -1,0 +1,5 @@
+interface:
+  display_name: "Auto Implement Spec"
+  short_description: "Build a spec, review each ticket in a loop, open one PR"
+policy:
+  allow_implicit_invocation: false
