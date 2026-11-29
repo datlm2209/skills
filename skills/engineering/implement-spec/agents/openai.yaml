@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Spec"
+  short_description: "Build every ticket of a spec on one integration branch"
+policy:
+  allow_implicit_invocation: false

@@ -12,14 +12,14 @@ Done when you hold one ticket, its acceptance criteria, and its spec.
 
 ## 2. Check blockers and branch
 
-A ticket builds on the work of the tickets that block it. A blocker is done when it is closed or its PR is merged.
+A ticket builds on the work of the tickets that block it. A blocker is done when it is closed, its PR is merged, or its work is already in the base branch you were given.
 
-- Every blocker done: the base is the default branch.
+- Every blocker done: the base is the branch you were given, or the default branch.
 - An open blocker without a PR: stop, and tell the user which blocker is still open.
 - Every open blocker has an open PR, and all those PRs share one head branch: propose stacking on that branch, and ask the user whether to continue. Stop when they decline.
 - Open blockers on different branches: stop, and tell the user they cannot be stacked.
 
-When you are on the default branch, or the base is a blocker's branch, create a branch for the ticket from the base.
+Unless you are already on a branch made for this ticket, create one from the base.
 
 Done when you are on a branch for the ticket whose base holds every blocker's work.
 
