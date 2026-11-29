@@ -1,9 +1,9 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. Use when the user asks for a spec from the discussion, or when the shape skill's convergence round is confirmed. Not for planning that is still open, or for breaking a spec into tickets."
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: synthesis of what you've already discussed, asking only for testing seams the discussion left unagreed. Use when the user asks for a spec from the discussion, or when the shape skill's convergence round is confirmed. Not for planning that is still open, or for breaking a spec into tickets."
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec. Synthesize what you already know instead of interviewing the user; the one question allowed is the testing seams in step 2.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill.
 
@@ -13,9 +13,7 @@ When a journal log of this plan has a `## Decision Map`, the map is the checklis
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
-
-Check with the user that these seams match their expectations.
+2. Settle the seams the tests will run at, because "tdd" treats the seams in the spec as agreed and does not ask during implementation. When the conversation or the decision map's `testing` nodes already agree them, use those as they are. Otherwise propose them, preferring existing seams to new ones, the highest seam possible, and as few as possible (ideally one), and confirm them with the user in one question. Done when every seam in the spec is one the user agreed.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
@@ -66,6 +64,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 
 A list of testing decisions that were made. Include:
 
+- The seams the tests run at, as agreed with the user
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)

@@ -50,7 +50,7 @@ Load the "journal" skill. Once the first decision settles, add a `## Decision Ma
 ````markdown
 ## Decision Map
 
-<!-- Kept by the "shape" skill. One node per settled decision: ID["type: what was settled"]. Declare nodes first, then edges A --> B where B builds on A. Reshape freely; dropped and superseded decisions stay out. Spec section per type: goal = Problem Statement and Solution; scope = Solution and Out of Scope; requirement = User Stories; business, contract, technical = Implementation Decisions; left = decisions left to implementation. -->
+<!-- Kept by the "shape" skill. One node per settled decision: ID["type: what was settled"]. Declare nodes first, then edges A --> B where B builds on A. Reshape freely; dropped and superseded decisions stay out. Spec section per type: goal = Problem Statement and Solution; scope = Solution and Out of Scope; requirement = User Stories; business, contract, technical = Implementation Decisions; testing = Testing Decisions; left = decisions left to implementation. -->
 
 ```mermaid
 flowchart TD
@@ -61,7 +61,7 @@ flowchart TD
 ````
 
 - One node per settled decision, left decisions included. The label says what was settled in a few words, quoted so brackets and colons do not break the syntax. The rationale stays in the log's Decisions.
-- Types: `goal`, `scope` (out and deferred items too), `requirement` (behaviour a user or caller sees), `business` (a domain rule or invariant), `contract` (agreed behaviour at a seam), `technical`, `left`.
+- Types: `goal`, `scope` (out and deferred items too), `requirement` (behaviour a user or caller sees), `business` (a domain rule or invariant), `contract` (agreed behaviour at a seam), `technical`, `testing` (a seam the tests run at), `left`.
 - Draw `A --> B` when B was decided on the basis of A.
 - Reshape after each round: merge, split, relabel, and rewire nodes so the map shows the plan as it stands, not the order it was settled in. Keep the ID of every node that survives.
 - Dropped and superseded decisions stay out of the map; the journal keeps their history.
@@ -83,8 +83,9 @@ Planning is done when all of these hold:
 - One feasible solution meets the requirements.
 - Every settle-now decision is settled.
 - Contracts are settled, as "design-contracts" defines it. Sketch the slices from the requirements to find the seams that more than one slice uses.
+- The testing seams are proposed: the highest seams the tests can run at, existing ones before new ones, as few as possible.
 - No open question or fog would leave the implementation unsafe or unverifiable.
 
-This replaces the grilling stop of an empty frontier: leavable questions stay unasked. Then run a convergence round in the grilling format: the goal and scope as agreed, and every decision you propose to leave to implementation, each of which the user may pull back into the tree. Say that confirming the round starts the spec.
+This replaces the grilling stop of an empty frontier: leavable questions stay unasked. Then run a convergence round in the grilling format: the goal and scope as agreed, the testing seams, and every decision you propose to leave to implementation, each of which the user may pull back into the tree. Say that confirming the round agrees the seams, which no later skill asks about again, and starts the spec. Log each confirmed seam as a `testing` node.
 
 The user's agreement to an ordinary round settles that round's questions only. When the user confirms the convergence round, load the "to-spec" skill.
