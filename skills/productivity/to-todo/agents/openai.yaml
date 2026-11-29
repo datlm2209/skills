@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Todo"
+  short_description: "Save work for later as a todo ticket"
+policy:
+  allow_implicit_invocation: false
