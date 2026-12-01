@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Record a planning session the user must stop before it is done, so they can pick it up cold days later. The ticket is a bookmark: it points back to the session and the journal log, which hold the detail.
 
-The issue tracker and triage labels should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill and stop.
+The issue tracker and triage labels should have been provided to you. If not, tell the user to run the "setup-datlm-skills" skill and stop.
 
 ## 1. Confirm there is a plan to park
 

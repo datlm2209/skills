@@ -12,7 +12,7 @@ Four-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Each axis runs as a **parallel sub-agent** with a fresh context window, so they don't pollute each other's context; then this skill aggregates their findings. If you cannot start sub-agents, run the axes yourself one after another, finishing each axis's report before starting the next.
 
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run the "setup-hungnguyen-skills" skill.
+The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run the "setup-datlm-skills" skill.
 
 ## Process
 

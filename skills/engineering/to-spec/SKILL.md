@@ -7,7 +7,7 @@ This skill takes the current conversation context and codebase understanding and
 
 When the repo root has an `openspec/` directory, the repo uses OpenSpec as its only spec store: write the spec as an OpenSpec change, as `references/openspec.md` describes, in place of the template, the issue, and the label in steps 3 and 4. Never publish an issue as well.
 
-Otherwise, the issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill.
+Otherwise, the issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-datlm-skills" skill.
 
 When a journal log of this plan has a `## Decision Map`, the map is the checklist of what the spec must carry. Its comment says which spec section each node type belongs in. Done when every node appears in its section, and every `left` node in the list of decisions left to implementation.
 

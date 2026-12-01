@@ -1,12 +1,12 @@
 {
-  "name": "hungnguyen-skills",
-  "description": "Hung Nguyen's personal Claude Code / Codex skills and plugins",
+  "name": "datlm-skills",
+  "description": "datlm's personal Claude Code / Codex skills and plugins",
   "owner": {
-    "name": "Hung Nguyen"
+    "name": "datlm"
   },
   "plugins": [
     {
-      "name": "hungnguyen-skills",
+      "name": "datlm-skills",
       "source": "./",
       "description": "Daily-use skills for software engineering, built for Claude Code and Codex"
     }

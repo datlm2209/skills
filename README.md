@@ -1,4 +1,4 @@
-# hungnguyen-skills
+# datlm-skills
 
 The skills I use in daily work, mostly for software engineering. Built for Claude Code, Codex, and Pi; other agents may load them, but are not tested.
 
@@ -10,14 +10,14 @@ Claude Code:
 
 ```bash
 claude plugin marketplace add <path>
-claude plugin install hungnguyen-skills@hungnguyen-skills
+claude plugin install datlm-skills@datlm-skills
 ```
 
 Codex:
 
 ```bash
 codex plugin marketplace add <path>
-codex plugin add hungnguyen-skills@hungnguyen-skills
+codex plugin add datlm-skills@datlm-skills
 ```
 
 Pi:
@@ -28,7 +28,7 @@ pi install <path>
 
 Pi loads `skills/` and the `extensions/` that stand in for the Claude Code hooks. It reads the clone directly, so run `/reload` after pulling.
 
-Claude Code and Codex cache the plugin by version. After pulling a new version, run `claude plugin update hungnguyen-skills@hungnguyen-skills` for Claude Code, and reinstall with `codex plugin add` for Codex.
+Claude Code and Codex cache the plugin by version. After pulling a new version, run `claude plugin update datlm-skills@datlm-skills` for Claude Code, and reinstall with `codex plugin add` for Codex.
 
 ## Skills
 
@@ -51,7 +51,7 @@ Research, plan, verify, and ship code changes.
 - [`auto-implement`](skills/engineering/auto-implement/SKILL.md): build one ticket as `implement` does, then loop `code-review` and `handle-code-review-findings` until a round leaves nothing to fix (3 rounds by default, `--max-rounds N` to change), stopping to ask you when a fix would change a settled decision, contract, or scope; on a clean review it pushes and opens a PR ready for review that closes the ticket on merge. Owns `REVIEW-LOOP.md`, the review loop it shares with `auto-implement-spec`. User-invoked.
 - [`auto-implement-spec`](skills/engineering/auto-implement-spec/SKILL.md): build a whole spec as `implement-spec` does, running each ticket through its own review loop before it merges; a ticket that needs you pauses with the tickets it blocks while the rest carry on, and once every ticket is merged it opens one PR ready for review that closes them on merge. User-invoked.
 - [`codebase-design`](skills/engineering/codebase-design/SKILL.md): shared vocabulary for designing deep modules (module, interface, seam, adapter, depth, leverage, locality), with references on deepening a cluster of modules and comparing alternative interfaces in parallel. Copied from mattpocock/skills (MIT).
-- [`code-review`](skills/engineering/code-review/SKILL.md): review the changes since a fixed point on four axes in parallel subagents, Standards (the repo's documented standards plus a baseline of Fowler code smells and lean checks), Spec (the originating issue or spec), Correctness (bugs, data loss, scale, missing tests, speed), and Security (exploitable vulnerabilities the change adds, filtered by a second verifier), and report them side by side with severity icons, a `file:L<n>` location on every finding, and a verdict. Can also review a GitHub PR through `gh pr diff` without checking it out. Copied from mattpocock/skills (MIT), with material from ponytail (MIT), caveman (Apache-2.0), and Anthropic's claude-code-security-review (MIT); reads the tracker set up by `setup-hungnguyen-skills`.
+- [`code-review`](skills/engineering/code-review/SKILL.md): review the changes since a fixed point on four axes in parallel subagents, Standards (the repo's documented standards plus a baseline of Fowler code smells and lean checks), Spec (the originating issue or spec), Correctness (bugs, data loss, scale, missing tests, speed), and Security (exploitable vulnerabilities the change adds, filtered by a second verifier), and report them side by side with severity icons, a `file:L<n>` location on every finding, and a verdict. Can also review a GitHub PR through `gh pr diff` without checking it out. Copied from mattpocock/skills (MIT), with material from ponytail (MIT), caveman (Apache-2.0), and Anthropic's claude-code-security-review (MIT); reads the tracker set up by `setup-datlm-skills`.
 - [`commit-changes`](skills/engineering/commit-changes/SKILL.md): group the current changes into ordered, reviewable commits, stage them, and write Conventional Commits messages in English. Loads on its own when you or the agent are about to commit.
 - [`design-contracts`](skills/engineering/design-contracts/SKILL.md): vocabulary for settling contracts while planning: what a module guarantees and how it fails, which module owns each domain invariant, the classes of bad case, which decisions to settle now versus leave to implementation, and when contracts count as settled. Holds definitions only; the planning steps live in `shape` and `review-spec`. Builds on `codebase-design`; loaded by `shape` and `review-spec`.
 - [`domain-modeling`](skills/engineering/domain-modeling/SKILL.md): build and sharpen the project's domain model while you design: challenge terms against `GLOSSARY.md`, probe edge cases, update the glossary as terms resolve, and offer an ADR only for decisions that are hard to reverse, surprising, and a real trade-off. Copied from mattpocock/skills (MIT).
@@ -68,11 +68,11 @@ Research, plan, verify, and ship code changes.
 - [`review-pr`](skills/engineering/review-pr/SKILL.md): review a GitHub PR with `code-review` in a temporary worktree at the PR head, then post the findings as one review of inline comments through `pr-review-comments`; shows you a draft to revise and approve first, or posts right away with `--mode auto` and summarises what it posted. User-invoked.
 - [`review-spec`](skills/engineering/review-spec/SKILL.md): check a freshly written spec against the planning session behind it (the journal log, its decision map, glossary, ADRs, and the shared-seam contracts) in a fresh-context subagent, then fix what the spec misses without reopening settled decisions. Runs on its own after `to-spec`.
 - [`scout`](skills/engineering/scout/SKILL.md): research a question against primary sources in a background agent and save the cited findings as a Markdown file in the repo. Copied from mattpocock/skills (MIT), renamed from `research`.
-- [`setup-hungnguyen-skills`](skills/engineering/setup-hungnguyen-skills/SKILL.md): configure a repo once for the engineering skills: its issue tracker (GitHub, GitLab, local Markdown, or other), the labels the skills apply (including `todo`), and domain doc layout. User-invoked. Adapted from mattpocock/skills `setup-matt-pocock-skills` (MIT).
+- [`setup-datlm-skills`](skills/engineering/setup-datlm-skills/SKILL.md): configure a repo once for the engineering skills: its issue tracker (GitHub, GitLab, local Markdown, or other), the labels the skills apply (including `todo`), and domain doc layout. User-invoked. Adapted from mattpocock/skills `setup-matt-pocock-skills` (MIT).
 - [`shape`](skills/engineering/shape/SKILL.md): plan a feature or loose idea into agreed decisions ready for a spec, grilling problem, goal, scope, and design in one tree, filtering questions through `design-contracts`, and logging a Mermaid decision map in the `journal` log so the plan can continue across sessions. Its convergence round also agrees the testing seams. Hands off to `to-spec` once you confirm the convergence round. Replaces mattpocock/skills `grill-with-docs` and `wayfinder`. User-invoked.
 - [`tdd`](skills/engineering/tdd/SKILL.md): test-driven development in red-green vertical slices, testing only at agreed seams through public interfaces. Copied from mattpocock/skills (MIT).
-- [`to-spec`](skills/engineering/to-spec/SKILL.md): turn the current conversation into a spec and publish it to the issue tracker (or as an OpenSpec change when the repo has `openspec/`), without interviewing you again; it asks only for testing seams the discussion left unagreed, and records the agreed seams so `tdd` never asks during implementation. Its Implementation Decisions section also asks for shared-seam contracts, invariant owners, and decisions left to implementation; a `shape` decision map serves as its coverage checklist, and it hands off to `review-spec`. Loads on its own when a `shape` plan converges. Adapted from mattpocock/skills (MIT); needs `setup-hungnguyen-skills` run once per repo.
-- [`to-tickets`](skills/engineering/to-tickets/SKILL.md): break a spec or plan into tracer-bullet tickets with blocking edges and publish them to the configured tracker. User-invoked. Adapted from mattpocock/skills (MIT); needs `setup-hungnguyen-skills` run once per repo.
+- [`to-spec`](skills/engineering/to-spec/SKILL.md): turn the current conversation into a spec and publish it to the issue tracker (or as an OpenSpec change when the repo has `openspec/`), without interviewing you again; it asks only for testing seams the discussion left unagreed, and records the agreed seams so `tdd` never asks during implementation. Its Implementation Decisions section also asks for shared-seam contracts, invariant owners, and decisions left to implementation; a `shape` decision map serves as its coverage checklist, and it hands off to `review-spec`. Loads on its own when a `shape` plan converges. Adapted from mattpocock/skills (MIT); needs `setup-datlm-skills` run once per repo.
+- [`to-tickets`](skills/engineering/to-tickets/SKILL.md): break a spec or plan into tracer-bullet tickets with blocking edges and publish them to the configured tracker. User-invoked. Adapted from mattpocock/skills (MIT); needs `setup-datlm-skills` run once per repo.
 - [`vet`](skills/engineering/vet/SKILL.md): verify a point from the conversation against current standards and best practices, fitted to the project's versions and code, through a `scout` subagent. User-invoked.
 
 ### Productivity
@@ -88,9 +88,9 @@ How sessions talk, log, get named, and find your other repos.
 - [`minimap`](skills/productivity/minimap/SKILL.md): build or update a home repo, one place to start agent sessions from, that maps your other repos as `{{name}}` placeholders with local paths kept out of git, loads each repo's own rules through a script, and opens each part of the map only when a task reaches it. Inspired by Matt Pocock's [The Home Repo Pattern](https://www.aihero.dev/the-home-repo-pattern). User-invoked; needs `python3`.
 - [`name-session`](skills/productivity/name-session/SKILL.md): name the current Claude Code, Codex, or Pi session with local Ollama and an optional hint. User-invoked.
 - [`namer-service`](skills/productivity/namer-service/SKILL.md): check and start the shared Ollama service, and download `qwen2.5:3b` when missing. User-invoked.
-- [`park-plan`](skills/productivity/park-plan/SKILL.md): park an unfinished planning session as a ticket labelled `todo` at the end of a work day, recording what you were planning, where you stopped, the session id with its resume command, and the `journal` log in use, so you can pick it up cold later. An optional note after the name becomes the next step, and you see the ticket before it is created. User-invoked; needs `setup-hungnguyen-skills` run once per repo.
+- [`park-plan`](skills/productivity/park-plan/SKILL.md): park an unfinished planning session as a ticket labelled `todo` at the end of a work day, recording what you were planning, where you stopped, the session id with its resume command, and the `journal` log in use, so you can pick it up cold later. An optional note after the name becomes the next step, and you see the ticket before it is created. User-invoked; needs `setup-datlm-skills` run once per repo.
 - [`tldr`](skills/productivity/tldr/SKILL.md): summarize an article (URL, pasted text, or local file) in its own structure, keeping the argument chain, the why behind each claim, and one concrete anchor per claim, so you hold the whole idea without reading it again. Free-form instructions after the source steer the output. User-invoked.
-- [`to-todo`](skills/productivity/to-todo/SKILL.md): record work you want to do later as a ticket labelled `todo`, taken from what you type after the name or from the current conversation; the body is a short context plus the work for a long session, or your own words for a short request, and you see the ticket before it is created. User-invoked; needs `setup-hungnguyen-skills` run once per repo.
+- [`to-todo`](skills/productivity/to-todo/SKILL.md): record work you want to do later as a ticket labelled `todo`, taken from what you type after the name or from the current conversation; the body is a short context plus the work for a long session, or your own words for a short request, and you see the ticket before it is created. User-invoked; needs `setup-datlm-skills` run once per repo.
 
 ### Tooling
 
