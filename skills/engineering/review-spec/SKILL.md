@@ -9,7 +9,9 @@ Check that the spec carries the plan the user agreed, completely and consistentl
 
 ## 1. Gather the inputs
 
-Find the spec (the issue or file `to-spec` just published, or the one the user names) and the journal log of the planning session, so the reviewer can compare them. Done when you hold the spec reference and the log path, or know there is no log; then the review runs on the spec and the repo alone and skips the map checks.
+Find the spec (the issue, file, or OpenSpec change directory `to-spec` just published, or the one the user names) and the journal log of the planning session, so the reviewer can compare them. Done when you hold the spec reference and the log path, or know there is no log; then the review runs on the spec and the repo alone and skips the map checks.
+
+When the spec is an OpenSpec change, read `../to-spec/references/openspec.md` first and give the subagent its node-to-artifact table: it replaces the map comment's section mapping, and the change's artifacts are the spec sections.
 
 ## 2. Run the review
 

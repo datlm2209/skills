@@ -1,11 +1,13 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: synthesis of what you've already discussed, asking only for testing seams the discussion left unagreed. Use when the user asks for a spec from the discussion, or when the shape skill's convergence round is confirmed. Not for planning that is still open, or for breaking a spec into tickets."
+description: "Turn the current conversation into a spec and publish it to the project issue tracker, or as an OpenSpec change in a repo that uses OpenSpec: synthesis of what you've already discussed, asking only for testing seams the discussion left unagreed. Use when the user asks for a spec from the discussion, or when the shape skill's convergence round is confirmed. Not for planning that is still open, or for breaking a spec into tickets."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Synthesize what you already know instead of interviewing the user; the one question allowed is the testing seams in step 2.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill.
+When the repo root has an `openspec/` directory, the repo uses OpenSpec as its only spec store: write the spec as an OpenSpec change, as `references/openspec.md` describes, in place of the template, the issue, and the label in steps 3 and 4. Never publish an issue as well.
+
+Otherwise, the issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the "setup-hungnguyen-skills" skill.
 
 When a journal log of this plan has a `## Decision Map`, the map is the checklist of what the spec must carry. Its comment says which spec section each node type belongs in. Done when every node appears in its section, and every `left` node in the list of decisions left to implementation.
 
